@@ -24,6 +24,7 @@ REPO = f"https://github.com/{ORG}/{n}"
 LANDING = f"https://{ORG}.github.io/{n}/"
 INSTALAR = f"git clone {REPO}.git && bash {n}/install.sh"
 ZIP = f"{n}-chatgpt.zip"
+PLUGIN_CMD = f"/plugin marketplace add {ORG}/shorts-skills-marketplace\n/plugin install {c.get('plugin') or n.removeprefix('claude-')}@{ORG}"
 RAW_CHATGPT = f"https://raw.githubusercontent.com/{ORG}/{n}/main/chatgpt/SKILL.md"
 QUE = c.get("que_hace_corto") or c["que_es"][0]
 PROMPT_CLAUDE = (f"Instala y configura por mí el skill gratuito «{n}» desde {REPO}\n\n"
@@ -62,6 +63,7 @@ r.append("\n".join(f"- {x}" for x in c["para_quien"]) + "\n")
 r.append("## Instalar en Claude Code\n")
 r.append("Copia este prompt, pégalo en Claude Code y él instala todo solo:\n")
 r.append(f"```text\n{PROMPT_CLAUDE}\n```\n")
+r.append(f"¿Prefieres el instalador de plugins de Claude Code? Escribe esto dentro de Claude Code:\n\n```text\n{PLUGIN_CMD}\n```\n")
 r.append("## Instalar en ChatGPT\n")
 r.append("Copia este prompt y pégalo en un chat nuevo de ChatGPT:\n")
 r.append(f"```text\n{PROMPT_CHATGPT}\n```\n")
@@ -204,7 +206,7 @@ landing = f"""<!doctype html>
   <p class="kicker">Instalar</p><h2>Elige dónde lo usas</h2>
   <p class="intro">Es el mismo skill con la misma plantilla para las dos plataformas. El instalador de Claude Code detecta e instala lo que falte.</p>
   <div class="grid2">
-    <div class="card"><div class="plat"><h3>Instalar en Claude Code</h3><span class="tag">plataforma: claude-code</span></div><p class="sm">Copia el prompt, pégalo en Claude Code y él instala todo solo.</p>{bloque(PROMPT_CLAUDE, "prompt para instalar en Claude Code")}</div>
+    <div class="card"><div class="plat"><h3>Instalar en Claude Code</h3><span class="tag">plataforma: claude-code</span></div><p class="sm">Copia el prompt, pégalo en Claude Code y él instala todo solo.</p>{bloque(PROMPT_CLAUDE, "prompt para instalar en Claude Code")}<p class="sm" style="margin-top:16px">¿Prefieres el instalador de plugins? Escríbelo dentro de Claude Code:</p>{bloque(PLUGIN_CMD, "comandos del plugin")}</div>
     <div class="card"><div class="plat"><h3>Instalar en ChatGPT</h3><span class="tag">plataforma: chatgpt</span></div><p class="sm">Copia el prompt y pégalo en un chat nuevo de ChatGPT.</p>{bloque(PROMPT_CHATGPT, "prompt para usar en ChatGPT")}</div>
   </div>
   <details style="margin-top:24px"><summary>Otras formas de instalarlo</summary><p>Terminal (Claude Code):</p>{bloque(INSTALAR, "comando de instalación")}<p>ChatGPT con Skills: descarga <a href="{REPO}/raw/main/{ZIP}">{E(ZIP)}</a> y súbelo en Skills. GPT personalizado: pega estas instrucciones en Configurar → Instrucciones.</p>{bloque(chatgpt_txt, "instrucciones para ChatGPT")}{despues}</details>
@@ -277,4 +279,9 @@ footer {{ margin-top:24px; text-align:center; color:var(--tx2); font-size:.85rem
 </main>{COPY_JS}</body></html>
 """
 (raiz / "COMO-USAR.html").write_text(guia, encoding="utf-8")
+# Claude Code plugin manifest (the org marketplace points at claude/ with git-subdir; names may not start with «claude-»)
+pn = c.get("plugin") or n.removeprefix("claude-")
+(raiz / "claude/.claude-plugin").mkdir(parents=True, exist_ok=True)
+(raiz / "claude/.claude-plugin/plugin.json").write_text(json.dumps({"name": pn, "description": c["descripcion_seo"], "author": {"name": "YouTube Shorts Skills", "email": "shorts@virales.hostingfor.space", "url": f"https://github.com/{ORG}"},
+    "homepage": LANDING, "repository": REPO, "license": "MIT", "keywords": c["keywords"][:10]}, ensure_ascii=False, indent=2), encoding="utf-8")
 print(f"✓ README.md · docs/index.html · COMO-USAR.html ({len(c['ejemplos'])} ejemplos, {len(c['canales_referencia'])} canales, {len(c['faq'])} FAQ)")
