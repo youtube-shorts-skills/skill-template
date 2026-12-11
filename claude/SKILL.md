@@ -1,6 +1,8 @@
 ---
 name: NOMBRE-DEL-SKILL
 description: Qué hace y cuándo activarlo (una o dos frases con las palabras que diría el usuario).
+metadata:
+  plataforma: claude-code
 ---
 
 # NOMBRE-DEL-SKILL

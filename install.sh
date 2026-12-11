@@ -8,7 +8,7 @@
 # Antes instala lo que falte de requisitos.txt (Homebrew, snap/apt o winget). Para saltarlo: SIN_HERRAMIENTAS=1
 set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-NOMBRE="$(sed -n 's/^name: *//p' "$DIR/skill/SKILL.md" | head -1)"
+NOMBRE="$(sed -n 's/^name: *//p' "$DIR/claude/SKILL.md" | head -1)"
 BASE="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 DESTINO="$BASE/skills/${NOMBRE}"
 URL="https://nichos-virales.ingenieria.dev/"
@@ -49,7 +49,7 @@ if [ -f "$DIR/requisitos.txt" ] && [ -z "${SIN_HERRAMIENTAS:-}" ]; then
 fi
 
 mkdir -p "$DESTINO"
-cp -R "$DIR/skill/." "$DESTINO/"
+cp -R "$DIR/claude/." "$DESTINO/"
 [ -f "$DIR/COMO-USAR.html" ] && cp "$DIR/COMO-USAR.html" "$DESTINO/COMO-USAR.html"
 echo "✓ Skill «${NOMBRE}» instalado en $DESTINO"
 

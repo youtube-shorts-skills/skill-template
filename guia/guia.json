@@ -4,7 +4,7 @@
  "subtitulo": "Guía rápida de <strong>NOMBRE-DEL-SKILL</strong>: QUÉ HACE en una frase.",
  "pasos": [
   {
-   "titulo": "Instala el skill",
+   "titulo": "Instalar en Claude Code",
    "texto": "Un solo comando. Si te falta alguna herramienta, el instalador la detecta y la instala por ti.",
    "bloques": [
     {
@@ -13,6 +13,17 @@
     }
    ],
    "nota": "Luego abre una sesión nueva de Claude Code (o escribe <code>/reload-plugins</code>)."
+  },
+  {
+   "titulo": "Instalar en ChatGPT",
+   "texto": "Descarga <code>NOMBRE-DEL-SKILL-chatgpt.zip</code> del repositorio y súbelo en ChatGPT en la sección de <strong>Skills</strong>. Es el mismo skill con la misma plantilla. Si tu cuenta aún no tiene Skills, pega estas instrucciones en un GPT personalizado (Configurar → Instrucciones):",
+   "bloques": [
+    {
+     "codigo": "INSTRUCCIONES PARA CHATGPT (las de chatgpt/INSTRUCCIONES.md)",
+     "etiqueta": "instrucciones para ChatGPT"
+    }
+   ],
+   "nota": ""
   },
   {
    "titulo": "Ejemplo: PRIMER USO",
@@ -30,16 +41,6 @@
     {
      "codigo": "Usa el skill NOMBRE-DEL-SKILL: EJEMPLO 2",
      "etiqueta": "ejemplo 2"
-    }
-   ]
-  },
-  {
-   "titulo": "Ejemplo con ChatGPT",
-   "texto": "Pega estas instrucciones en un GPT personalizado (Configurar → Instrucciones) o al inicio de un chat.",
-   "bloques": [
-    {
-     "codigo": "INSTRUCCIONES PARA CHATGPT (las de chatgpt/INSTRUCCIONES.md)",
-     "etiqueta": "instrucciones para ChatGPT"
     }
    ]
   }
