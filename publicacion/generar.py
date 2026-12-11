@@ -10,11 +10,16 @@ import html, json, shutil, sys
 from pathlib import Path
 
 ORG = "youtube-shorts-skills"
-NICHOS = "https://nichos-virales.ingenieria.dev/"
+NICHOS_BASE = "https://nichos-virales.ingenieria.dev/"
 src = Path(sys.argv[1] if len(sys.argv) > 1 else "contenido.json")
 raiz = src.resolve().parent
 c = json.loads(src.read_text(encoding="utf-8"))
 n = c["nombre"]
+def utm(medio, url=None):
+    """Every link to the niche site carries where it came from (measurable in the site's analytics)."""
+    u = url or NICHOS_BASE
+    return u + ("&" if "?" in u else "?") + f"utm_source=github&utm_medium={medio}&utm_campaign={n}"
+NICHOS = utm("readme")
 REPO = f"https://github.com/{ORG}/{n}"
 LANDING = f"https://{ORG}.github.io/{n}/"
 INSTALAR = f"git clone {REPO}.git && bash {n}/install.sh"
@@ -79,7 +84,7 @@ if c.get("videos_referencia"):
 r.append(f'## {c.get("titulo_canales", "Canales de referencia")}\n')
 r.append(c.get("canales_intro", "Canales que ya llegan a millones con animación de este tipo. Úsalos para estudiar ritmo, ganchos y formato, no para copiarlos.") + "\n")
 r.append(md_tabla([[f'[{k["nombre"]}]({k["youtube"]})', k["nicho"], k["suscriptores"], k["idioma"], k["por_que"],
-                    f'[ficha]({k["ficha"]})'] for k in c["canales_referencia"]],
+                    f'[ficha]({utm("readme-canal", k["ficha"])})'] for k in c["canales_referencia"]],
                   ["Canal", "Nicho", "Suscriptores", "Idioma", "Qué aprender", "Datos"]) + "\n")
 r.append(f'Datos: [nichos-virales.ingenieria.dev]({NICHOS}).\n')
 r.append(f'## {c.get("titulo_nichos", "Nichos donde funciona")}\n')
@@ -114,6 +119,7 @@ def bloque(codigo, etiqueta):
             f'<button class="copiar" data-copiar="c{_n[0]}" aria-label="Copiar {E(etiqueta)}">Copiar</button></div>')
 
 # ---------------------------------------------------------------- docs/index.html (dark landing, @youtubeforpro identity)
+NICHOS = utm("landing")
 docs = raiz / "docs"; docs.mkdir(exist_ok=True)
 for a in ("portada.jpg", "banner.png", c.get("demo") or "", c.get("demo_video") or ""):
     if a and (raiz / a).is_file():
@@ -136,7 +142,7 @@ canales_html = "".join(
     f'<article class="canal"><div class="canal-top"><h3><a href="{E(k["youtube"])}" rel="noopener">{E(k["nombre"])}</a></h3>'
     f'<span class="num">{E(k["suscriptores"])}</span></div>'
     f'<p class="meta">{E(k["nicho"])} · {E(k["idioma"])}</p><p>{E(k["por_que"])}</p>'
-    f'<a class="link" href="{E(k["ficha"])}">Ver datos del canal <span aria-hidden="true">→</span></a></article>'
+    f'<a class="link" href="{E(utm("landing-canal", k["ficha"]))}">Ver datos del canal <span aria-hidden="true">→</span></a></article>'
     for k in c["canales_referencia"])
 pasos_html = "".join(f'<li><span class="paso-n" aria-hidden="true">{i:02d}</span><div><h3>{E(p["titulo"])}</h3><p>{E(p["texto"])}</p></div></li>'
                      for i, p in enumerate(c["como_hacer_reels"], 1))
@@ -228,6 +234,7 @@ landing = f"""<!doctype html>
 (docs / "index.html").write_text(landing, encoding="utf-8")
 
 # ---------------------------------------------------------------- COMO-USAR.html (light guide)
+NICHOS = utm("guia")
 _n[0] = 0
 pasos = [("Instalar en Claude Code", "Copia este prompt y pégalo en Claude Code: él instala todo lo que falte y te explica qué hace.",
           [bloque(PROMPT_CLAUDE, "prompt para instalar en Claude Code")], ""),

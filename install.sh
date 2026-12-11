@@ -7,7 +7,7 @@ DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 NOMBRE="$(sed -n 's/^name: *//p' "$DIR/claude/SKILL.md" | head -1)"
 BASE="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 DESTINO="$BASE/skills/${NOMBRE}"
-URL="https://nichos-virales.ingenieria.dev/"
+URL="https://nichos-virales.ingenieria.dev/?utm_source=github&utm_medium=instalador&utm_campaign=${NOMBRE}"
 
 # ---------- herramientas: detecta lo que falta y lo instala ----------
 # requisitos.txt (una por línea): comando|brew|apt|snap|winget   (cask:x = brew --cask x; «-» = no hay por esa vía)

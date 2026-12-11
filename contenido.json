@@ -9,7 +9,7 @@
  "que_es": [
   "3-4 frases simples: qué le dices, qué obtienes, por qué es gratis, cómo se corrige"
  ],
- "demo": "demo.gif",
+ "demo": "ejemplo.jpg (imagen estática 9:16 generada: Hugging Face PRO con HF_TOKEN_2, si no Kie nano-banana-2)",
  "para_quien": [
   "2-4 perfiles concretos de creador"
  ],
@@ -83,7 +83,6 @@
  "creditos": "Inspirado en … (enlace a la fuente de la idea).",
  "creditos_texto": "Inspirado en … (texto plano).",
  "que_hace_corto": "qué hace en una frase corta, en minúscula (va dentro del prompt de instalación)",
- "demo_video": "demo.mp4 (opcional, vertical, ≤1 MB, sin audio)",
  "videos_referencia": [
   {
    "id": "ID de YouTube con embeddable=true y madeForKids=false",
@@ -95,5 +94,9 @@
  "titulo_como": "(opcional) título de la sección de pasos si no es de Reels",
  "titulo_canales": "(opcional)",
  "titulo_nichos": "(opcional)",
- "titulo_videos": "(opcional)"
+ "titulo_videos": "(opcional)",
+ "imagenes": {
+  "portada": "escena 16:9 del héroe del skill (objeto o personaje central, espacio negativo a los lados)",
+  "ejemplo": "escena 9:16 de un cuadro de un Short hecho con el skill, sujeto al centro, aire arriba y abajo"
+ }
 }
