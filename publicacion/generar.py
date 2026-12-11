@@ -49,6 +49,7 @@ def md_tabla(filas, cab):
 r = []
 r.append(f'<a href="{LANDING}"><img src="portada.jpg" alt="{E(c["titulo_seo"])}" width="100%"></a>\n')
 r.append(f'# {c["titulo_seo"]}\n')
+r.append(f'[![Gratis · MIT](https://img.shields.io/badge/gratis-MIT-ff2d95)](LICENSE) [![Release](https://img.shields.io/github/v/release/{ORG}/{n}?color=22d3ee&label=versión)]({REPO}/releases) [![Estrellas](https://img.shields.io/github/stars/{ORG}/{n}?style=social)]({REPO}/stargazers) [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-000)](#instalar-en-claude-code) [![ChatGPT](https://img.shields.io/badge/ChatGPT-compatible-000)](#instalar-en-chatgpt)\n')
 r.append(f'**{c["descripcion_seo"]}**\n')
 r.append(f'🌐 **Página del skill:** [{LANDING}]({LANDING}) · 🔎 **Encuentra tu nicho:** [nichos-virales.ingenieria.dev]({NICHOS})\n')
 r.append(f'> 🗓️ **{SEMANAL}** [github.com/{ORG}](https://github.com/{ORG}) · [x.com/youtubeforpro](https://x.com/youtubeforpro)\n')
@@ -94,6 +95,7 @@ for f in c["faq"]:
     r.append(f'<details><summary><strong>{E(f["q"])}</strong></summary>\n\n{f["a"]}\n\n</details>\n')
 r.append("## Qué hay dentro\n")
 r.append(md_tabla([[f'`{a["ruta"]}`', a["para"]] for a in c["archivos"]], ["Archivo", "Para qué"]) + "\n")
+r.append(f'### ⭐ ¿Te sirvió?\n\nDale una estrella al repositorio: así más creadores lo encuentran. ¿Hiciste un Short con él? Compártelo en [Discussions]({REPO}/discussions).\n')
 r.append(f'### 🗓️ Cada semana, skills nuevos\n\n{SEMANAL} Más skills: [github.com/{ORG}](https://github.com/{ORG}).\n')
 r.append(f'<a href="{NICHOS}"><img src="banner.png" alt="Encuentra tu próximo nicho viral — nichos-virales.ingenieria.dev" width="100%"></a>\n')
 r.append("---\n")
@@ -216,7 +218,7 @@ landing = f"""<!doctype html>
   <p class="fuente">Datos de <a href="{NICHOS}">nichos-virales.ingenieria.dev</a>, el directorio gratuito de 1000 canales de Shorts.</p></div></section>
 <section id="nichos"><div class="wrap"><p class="kicker">Ideas</p><h2>{E(c.get("titulo_nichos", "Nichos donde funciona"))}</h2><ul class="nichos">{nichos_html}</ul></div></section>
 <section id="faq"><div class="wrap faq"><p class="kicker">FAQ</p><h2>Preguntas frecuentes</h2>{faq_html}</div></section>
-<section class="semana" aria-labelledby="semana-t"><div class="wrap semana-in"><div><p class="kicker">Cada semana</p><h2 id="semana-t">Skills nuevos y más nichos, cada semana</h2><p class="sm">{E(SEMANAL)}</p></div><div class="botones"><a class="btn btn-sec" href="https://github.com/{ORG}">Seguir en GitHub</a><a class="btn btn-sec" href="https://x.com/youtubeforpro">Seguir en X</a></div></div></section>
+<section class="semana" aria-labelledby="semana-t"><div class="wrap semana-in"><div><p class="kicker">Cada semana</p><h2 id="semana-t">Skills nuevos y más nichos, cada semana</h2><p class="sm">{E(SEMANAL)}</p></div><div class="botones"><a class="btn btn-sec" href="{REPO}/stargazers">⭐ Dar estrella</a><a class="btn btn-sec" href="https://github.com/{ORG}">Seguir en GitHub</a><a class="btn btn-sec" href="https://x.com/youtubeforpro">Seguir en X</a></div></div></section>
 <section><div class="wrap"><div class="final">
   <span class="logo-xl" aria-hidden="true">{logo_svg}</span>
   <h2>Inicia con tu primer nicho</h2><p>Directorio gratuito de 1000 canales de Shorts con su nicho, vistas y formato. Encuentra qué está explotando antes de animar.</p>
@@ -232,6 +234,7 @@ landing = f"""<!doctype html>
 </html>
 """
 (docs / "index.html").write_text(landing, encoding="utf-8")
+(docs / "llms.txt").write_text(f"# {c['titulo_seo']}\n\n> {c['descripcion_seo']}\n\n- Repositorio: {REPO}\n- Instalar en Claude Code: pega este prompt\n\n{PROMPT_CLAUDE}\n\n- Instalar en ChatGPT: pega este prompt\n\n{PROMPT_CHATGPT}\n\n## Preguntas frecuentes\n" + "".join(f"- {f['q']} {f['a']}\n" for f in c["faq"]) + f"\nMás skills: https://{ORG}.github.io/ · Nichos virales: {NICHOS_BASE}\n", encoding="utf-8")
 
 # ---------------------------------------------------------------- COMO-USAR.html (light guide)
 NICHOS = utm("guia")
