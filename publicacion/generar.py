@@ -282,6 +282,7 @@ footer {{ margin-top:24px; text-align:center; color:var(--tx2); font-size:.85rem
 # Claude Code plugin manifest (the org marketplace points at claude/ with git-subdir; names may not start with «claude-»)
 pn = c.get("plugin") or n.removeprefix("claude-")
 (raiz / "claude/.claude-plugin").mkdir(parents=True, exist_ok=True)
+shutil.copy(Path(__file__).parent / "logo.svg", raiz / "claude/.claude-plugin/icon.svg")   # brand icon for the plugin listing
 (raiz / "claude/.claude-plugin/plugin.json").write_text(json.dumps({"name": pn, "description": c["descripcion_seo"], "author": {"name": "YouTube Shorts Skills", "email": "shorts@virales.hostingfor.space", "url": f"https://github.com/{ORG}"},
     "homepage": LANDING, "repository": REPO, "license": "MIT", "keywords": c["keywords"][:10]}, ensure_ascii=False, indent=2), encoding="utf-8")
 print(f"✓ README.md · docs/index.html · COMO-USAR.html ({len(c['ejemplos'])} ejemplos, {len(c['canales_referencia'])} canales, {len(c['faq'])} FAQ)")

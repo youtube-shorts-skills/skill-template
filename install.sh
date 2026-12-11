@@ -40,6 +40,11 @@ FALTAN=0
 if [ -f "$DIR/requisitos.txt" ] && [ -z "${SIN_HERRAMIENTAS:-}" ]; then
   while IFS='|' read -r c b a s w; do
     [ -z "$c" ] || [[ "$c" == \#* ]] && continue
+    if [[ "$c" == pip:* ]]; then   # python package: pip:<paquete>|<módulo a importar>
+      p="${c#pip:}"; mod="${b:-$p}"
+      if python3 -c "import $mod" 2>/dev/null; then echo "✓ $p ya está instalado"; else echo "→ Falta $p: lo instalo…"; python3 -m pip install --user --quiet "$p" || python3 -m pip install --user --quiet --break-system-packages "$p" || FALTAN=1; fi
+      continue
+    fi
     instalar "$c" "${b:--}" "${a:--}" "${s:--}" "${w:--}" || FALTAN=1
   done < "$DIR/requisitos.txt"
 fi
