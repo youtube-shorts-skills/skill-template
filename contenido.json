@@ -82,5 +82,18 @@
  ],
  "creditos": "Inspirado en … (enlace a la fuente de la idea).",
  "creditos_texto": "Inspirado en … (texto plano).",
- "que_hace_corto": "qué hace en una frase corta, en minúscula (va dentro del prompt de instalación)"
+ "que_hace_corto": "qué hace en una frase corta, en minúscula (va dentro del prompt de instalación)",
+ "demo_video": "demo.mp4 (opcional, vertical, ≤1 MB, sin audio)",
+ "videos_referencia": [
+  {
+   "id": "ID de YouTube con embeddable=true y madeForKids=false",
+   "titulo": "",
+   "canal": "",
+   "vistas": ""
+  }
+ ],
+ "titulo_como": "(opcional) título de la sección de pasos si no es de Reels",
+ "titulo_canales": "(opcional)",
+ "titulo_nichos": "(opcional)",
+ "titulo_videos": "(opcional)"
 }

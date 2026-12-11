@@ -70,15 +70,19 @@ r.append("</details>\n")
 r.append("## Ejemplos para copiar\n")
 for e in c["ejemplos"]:
     r.append(f'**{e["titulo"]}**\n\n```text\n{e["prompt"]}\n```\n')
-r.append(f'## Cómo hacer Reels y Shorts con este estilo\n')
+r.append(f'## {c.get("titulo_como", "Cómo hacer Reels y Shorts con este estilo")}\n')
 r.append("\n".join(f'{i}. **{p["titulo"]}** — {p["texto"]}' for i, p in enumerate(c["como_hacer_reels"], 1)) + "\n")
-r.append("## Canales de referencia\n")
+if c.get("videos_referencia"):
+    r.append(f'## {c.get("titulo_videos", "Así se ve este estilo en un canal real")}\n')
+    for v in c["videos_referencia"]:
+        r.append(f'[![{E(v["titulo"])}](https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg)](https://www.youtube.com/watch?v={v["id"]})\n\n**{v["titulo"]}** — {v["canal"]} · {v["vistas"]} vistas\n')
+r.append(f'## {c.get("titulo_canales", "Canales de referencia")}\n')
 r.append(c.get("canales_intro", "Canales que ya llegan a millones con animación de este tipo. Úsalos para estudiar ritmo, ganchos y formato, no para copiarlos.") + "\n")
 r.append(md_tabla([[f'[{k["nombre"]}]({k["youtube"]})', k["nicho"], k["suscriptores"], k["idioma"], k["por_que"],
                     f'[ficha]({k["ficha"]})'] for k in c["canales_referencia"]],
                   ["Canal", "Nicho", "Suscriptores", "Idioma", "Qué aprender", "Datos"]) + "\n")
 r.append(f'Datos: [nichos-virales.ingenieria.dev]({NICHOS}).\n')
-r.append("## Nichos donde funciona\n")
+r.append(f'## {c.get("titulo_nichos", "Nichos donde funciona")}\n')
 r.append(md_tabla([[x["nicho"], x["idea"]] for x in c["nichos"]], ["Nicho", "Idea de Short"]) + "\n")
 r.append("## Preguntas frecuentes\n")
 for f in c["faq"]:
@@ -111,7 +115,7 @@ def bloque(codigo, etiqueta):
 
 # ---------------------------------------------------------------- docs/index.html (dark landing, @youtubeforpro identity)
 docs = raiz / "docs"; docs.mkdir(exist_ok=True)
-for a in ("portada.jpg", "banner.png", c.get("demo") or ""):
+for a in ("portada.jpg", "banner.png", c.get("demo") or "", c.get("demo_video") or ""):
     if a and (raiz / a).is_file():
         shutil.copy(raiz / a, docs / Path(a).name)
 logo_svg = (Path(__file__).parent / "logo.svg").read_text(encoding="utf-8")
@@ -144,6 +148,10 @@ quien_html = "".join(f"<li>{E(x)}</li>" for x in c["para_quien"])
 despues = (f'<p class="sm">{E(c["chatgpt_despues"]["texto"])}</p>{bloque(c["chatgpt_despues"]["codigo"], "comandos para usar lo que da ChatGPT")}'
            if c.get("chatgpt_despues") else "")
 demo_src = Path(c["demo"]).name if c.get("demo") else "portada.jpg"
+hero_media = (f'<video src="{E(Path(c["demo_video"]).name)}" autoplay muted loop playsinline preload="metadata" poster="{E(demo_src)}" aria-label="Demo de {E(n)}" style="width:100%;height:100%;object-fit:cover;display:block"></video>'
+              if c.get("demo_video") else f'<img src="{E(demo_src)}" alt="Demo de {E(n)}" width="280" height="498">')
+videos_html = "".join(f'<figure class="video"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/{E(v["id"])}" title="{E(v["titulo"])}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+                      f'<figcaption><strong>{E(v["titulo"])}</strong><span>{E(v["canal"])} · {E(v["vistas"])} vistas</span></figcaption></figure>' for v in c.get("videos_referencia", []))
 landing = f"""<!doctype html>
 <html lang="es">
 <head>
@@ -176,9 +184,9 @@ landing = f"""<!doctype html>
     <h1>{E(c["titular"])}</h1>
     <p class="lead">{E(c["descripcion_seo"])}</p>
     <div class="botones"><a class="btn btn-pri" href="#instalar">Instalar gratis</a><a class="btn btn-sec" href="#ejemplos">Ver ejemplos</a></div>
-    <div class="prueba"><span><b>0 USD</b> en créditos de video</span><span><b>1</b> comando para instalar</span><span><b>{len(c["ejemplos"])}</b> ejemplos listos</span></div>
+    <div class="prueba"><span><b>0 USD</b> en créditos de video</span><span><b>1</b> prompt para instalar</span><span><b>{len(c["ejemplos"])}</b> ejemplos listos</span></div>
   </div>
-  <div class="telefono"><div class="pantalla"><img src="{E(demo_src)}" alt="Demo: Short 3D hecho con {E(n)}" width="280" height="498"></div>{chips}</div>
+  <div class="telefono"><div class="pantalla">{hero_media}</div>{chips}</div>
 </div></section>
 <section id="que-es"><div class="wrap">
   <p class="kicker">Qué es</p><h2>Animación 3D por código, explicada en 30 segundos</h2>
@@ -194,12 +202,13 @@ landing = f"""<!doctype html>
   <details style="margin-top:24px"><summary>Otras formas de instalarlo</summary><p>Terminal (Claude Code):</p>{bloque(INSTALAR, "comando de instalación")}<p>ChatGPT con Skills: descarga <a href="{REPO}/raw/main/{ZIP}">{E(ZIP)}</a> y súbelo en Skills. GPT personalizado: pega estas instrucciones en Configurar → Instrucciones.</p>{bloque(chatgpt_txt, "instrucciones para ChatGPT")}{despues}</details>
 </div></section>
 <section id="ejemplos"><div class="wrap"><p class="kicker">Ejemplos</p><h2>Cópialos y cambia la idea</h2><div class="grid2">{ejemplos_html}</div></div></section>
-<section id="reels"><div class="wrap"><p class="kicker">Estrategia</p><h2>Cómo hacer Reels y Shorts con este estilo</h2><ol class="pasos">{pasos_html}</ol></div></section>
-<section id="canales"><div class="wrap"><p class="kicker">Referencias</p><h2>Canales que ya lo hacen a escala</h2>
+<section id="reels"><div class="wrap"><p class="kicker">Estrategia</p><h2>{E(c.get("titulo_como", "Cómo hacer Reels y Shorts con este estilo"))}</h2><ol class="pasos">{pasos_html}</ol></div></section>
+{(f'<section id="videos"><div class="wrap"><p class="kicker">En acción</p><h2>{E(c.get("titulo_videos", "Así se ve este estilo en un canal real"))}</h2><div class="grid2">{videos_html}</div></div></section>') if videos_html else ""}
+<section id="canales"><div class="wrap"><p class="kicker">Referencias</p><h2>{E(c.get("titulo_canales", "Canales que ya lo hacen a escala"))}</h2>
   <p class="intro">{E(c.get("canales_intro", "Canales que ya llegan a millones con animación de este tipo."))}</p>
   <div class="grid2">{canales_html}</div>
   <p class="fuente">Datos de <a href="{NICHOS}">nichos-virales.ingenieria.dev</a>, el directorio gratuito de 1000 canales de Shorts.</p></div></section>
-<section id="nichos"><div class="wrap"><p class="kicker">Ideas</p><h2>Nichos donde funciona</h2><ul class="nichos">{nichos_html}</ul></div></section>
+<section id="nichos"><div class="wrap"><p class="kicker">Ideas</p><h2>{E(c.get("titulo_nichos", "Nichos donde funciona"))}</h2><ul class="nichos">{nichos_html}</ul></div></section>
 <section id="faq"><div class="wrap faq"><p class="kicker">FAQ</p><h2>Preguntas frecuentes</h2>{faq_html}</div></section>
 <section class="semana" aria-labelledby="semana-t"><div class="wrap semana-in"><div><p class="kicker">Cada semana</p><h2 id="semana-t">Skills nuevos y más nichos, cada semana</h2><p class="sm">{E(SEMANAL)}</p></div><div class="botones"><a class="btn btn-sec" href="https://github.com/{ORG}">Seguir en GitHub</a><a class="btn btn-sec" href="https://x.com/youtubeforpro">Seguir en X</a></div></div></section>
 <section><div class="wrap"><div class="final">

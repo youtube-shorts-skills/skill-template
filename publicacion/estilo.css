@@ -80,6 +80,12 @@ ol.pasos p, .canal p, ul.nichos p { margin:0; color:var(--tx2); font-size:15px; 
 .fuente { color:var(--tx2); font-size:14px; margin-top:24px; }
 ul.nichos { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
 ul.nichos li { background:var(--s1); border:1px solid var(--line); border-radius:var(--r2); padding:24px; }
+/* video embeds */
+.video { margin:0; background:var(--s1); border:1px solid var(--line); border-radius:var(--r2); overflow:hidden; }
+.yt { position:relative; aspect-ratio:16/9; background:#000; }
+.yt iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.video figcaption { padding:16px 20px; display:grid; gap:4px; }
+.video figcaption span { color:var(--tx2); font-size:14px; }
 /* faq */
 .faq { max-width:800px; }
 details { border-bottom:1px solid var(--line); }
