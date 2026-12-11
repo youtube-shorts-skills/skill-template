@@ -81,5 +81,6 @@
   }
  ],
  "creditos": "Inspirado en … (enlace a la fuente de la idea).",
- "creditos_texto": "Inspirado en … (texto plano)."
+ "creditos_texto": "Inspirado en … (texto plano).",
+ "que_hace_corto": "qué hace en una frase corta, en minúscula (va dentro del prompt de instalación)"
 }

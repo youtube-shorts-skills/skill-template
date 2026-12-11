@@ -19,6 +19,18 @@ REPO = f"https://github.com/{ORG}/{n}"
 LANDING = f"https://{ORG}.github.io/{n}/"
 INSTALAR = f"git clone {REPO}.git && bash {n}/install.sh"
 ZIP = f"{n}-chatgpt.zip"
+RAW_CHATGPT = f"https://raw.githubusercontent.com/{ORG}/{n}/main/chatgpt/SKILL.md"
+QUE = c.get("que_hace_corto") or c["que_es"][0]
+PROMPT_CLAUDE = (f"Instala y configura por mí el skill gratuito «{n}» desde {REPO}\n\n"
+    f"1. Clona el repositorio en una carpeta temporal y ejecuta su install.sh: instala lo que falte y copia el skill a ~/.claude/skills/{n}.\n"
+    "2. Si algo falla, arréglalo tú y vuelve a intentarlo. No me pidas que escriba comandos.\n"
+    f"3. Lee ~/.claude/skills/{n}/SKILL.md y úsalo en esta misma sesión.\n"
+    f"4. Explícame en 3 líneas simples qué hace ({QUE}) y pregúntame qué quiero crear primero.")
+PROMPT_CHATGPT = (f"Vas a funcionar como el skill gratuito «{n}» ({REPO}).\n\n"
+    f"1. Abre y lee sus instrucciones: {RAW_CHATGPT}\n"
+    "2. Síguelas al pie de la letra durante toda esta conversación.\n"
+    f"3. Explícame en 3 líneas simples qué haces ({QUE}) y pregúntame qué quiero crear primero.\n"
+    "Si no puedes abrir el enlace, dímelo para pegarte las instrucciones.")
 chatgpt_txt = (raiz / c.get("chatgpt_instrucciones", "chatgpt/SKILL.md")).read_text(encoding="utf-8").strip()
 if chatgpt_txt.startswith("---"):   # drop the SKILL.md front matter when pasting into a custom GPT
     chatgpt_txt = chatgpt_txt.split("---", 2)[2].strip()
@@ -42,17 +54,19 @@ if c.get("demo"):
 r.append("## Para quién es\n")
 r.append("\n".join(f"- {x}" for x in c["para_quien"]) + "\n")
 r.append("## Instalar en Claude Code\n")
-r.append(f"```bash\n{INSTALAR}\n```\n")
-r.append(c.get("nota_instalar", "Instala solo lo que falte, copia el skill a `~/.claude/skills/` y te deja la guía `COMO-USAR.html`. "
-                                "Luego abre una sesión nueva de Claude Code.") + "\n")
+r.append("Copia este prompt, pégalo en Claude Code y él instala todo solo:\n")
+r.append(f"```text\n{PROMPT_CLAUDE}\n```\n")
 r.append("## Instalar en ChatGPT\n")
-r.append(f"El mismo skill, con la misma plantilla, en `chatgpt/` (`plataforma: chatgpt`; el de Claude dice `plataforma: claude-code`).\n")
-r.append(f"1. Descarga [`{ZIP}`]({ZIP}) y súbelo en ChatGPT en la sección de **Skills**.\n"
-         "2. Si tu cuenta aún no tiene Skills, pega estas instrucciones en un GPT personalizado (Configurar → Instrucciones):\n")
-r.append(f"```text\n{chatgpt_txt}\n```\n")
+r.append("Copia este prompt y pégalo en un chat nuevo de ChatGPT:\n")
+r.append(f"```text\n{PROMPT_CHATGPT}\n```\n")
+r.append("<details><summary><strong>Otras formas de instalarlo</strong></summary>\n")
+r.append(f"**Terminal (Claude Code):**\n\n```bash\n{INSTALAR}\n```\n")
+r.append(f"**ChatGPT con Skills:** descarga [`{ZIP}`]({ZIP}) y súbelo en la sección de Skills. Es el mismo skill con la misma plantilla (`plataforma: chatgpt`).\n")
+r.append(f"**GPT personalizado:** pega estas instrucciones en Configurar → Instrucciones:\n\n```text\n{chatgpt_txt}\n```\n")
 if c.get("chatgpt_despues"):
     r.append(c["chatgpt_despues"]["texto"] + "\n")
     r.append(f'```bash\n{c["chatgpt_despues"]["codigo"]}\n```\n')
+r.append("</details>\n")
 r.append("## Ejemplos para copiar\n")
 for e in c["ejemplos"]:
     r.append(f'**{e["titulo"]}**\n\n```text\n{e["prompt"]}\n```\n')
@@ -174,9 +188,10 @@ landing = f"""<!doctype html>
   <p class="kicker">Instalar</p><h2>Elige dónde lo usas</h2>
   <p class="intro">Es el mismo skill con la misma plantilla para las dos plataformas. El instalador de Claude Code detecta e instala lo que falte.</p>
   <div class="grid2">
-    <div class="card"><div class="plat"><h3>Instalar en Claude Code</h3><span class="tag">plataforma: claude-code</span></div><p class="sm">Un comando en tu terminal. Después abre una sesión nueva de Claude Code.</p>{bloque(INSTALAR, "comando de instalación")}</div>
-    <div class="card"><div class="plat"><h3>Instalar en ChatGPT</h3><span class="tag">plataforma: chatgpt</span></div><p class="sm">Descarga <a href="{REPO}/raw/main/{ZIP}">{E(ZIP)}</a> y súbelo en ChatGPT → Skills. ¿Tu cuenta no tiene Skills? Pega esto en un GPT personalizado:</p>{bloque(chatgpt_txt, "instrucciones para ChatGPT")}{despues}</div>
+    <div class="card"><div class="plat"><h3>Instalar en Claude Code</h3><span class="tag">plataforma: claude-code</span></div><p class="sm">Copia el prompt, pégalo en Claude Code y él instala todo solo.</p>{bloque(PROMPT_CLAUDE, "prompt para instalar en Claude Code")}</div>
+    <div class="card"><div class="plat"><h3>Instalar en ChatGPT</h3><span class="tag">plataforma: chatgpt</span></div><p class="sm">Copia el prompt y pégalo en un chat nuevo de ChatGPT.</p>{bloque(PROMPT_CHATGPT, "prompt para usar en ChatGPT")}</div>
   </div>
+  <details style="margin-top:24px"><summary>Otras formas de instalarlo</summary><p>Terminal (Claude Code):</p>{bloque(INSTALAR, "comando de instalación")}<p>ChatGPT con Skills: descarga <a href="{REPO}/raw/main/{ZIP}">{E(ZIP)}</a> y súbelo en Skills. GPT personalizado: pega estas instrucciones en Configurar → Instrucciones.</p>{bloque(chatgpt_txt, "instrucciones para ChatGPT")}{despues}</details>
 </div></section>
 <section id="ejemplos"><div class="wrap"><p class="kicker">Ejemplos</p><h2>Cópialos y cambia la idea</h2><div class="grid2">{ejemplos_html}</div></div></section>
 <section id="reels"><div class="wrap"><p class="kicker">Estrategia</p><h2>Cómo hacer Reels y Shorts con este estilo</h2><ol class="pasos">{pasos_html}</ol></div></section>
@@ -205,10 +220,10 @@ landing = f"""<!doctype html>
 
 # ---------------------------------------------------------------- COMO-USAR.html (light guide)
 _n[0] = 0
-pasos = [("Instalar en Claude Code", "Un solo comando. Si te falta alguna herramienta, el instalador la detecta y la instala por ti.",
-          [bloque(INSTALAR, "comando de instalación")], "Luego abre una sesión nueva de Claude Code (o escribe <code>/reload-plugins</code>)."),
-         ("Instalar en ChatGPT", f"Descarga <code>{E(ZIP)}</code> del repositorio y súbelo en ChatGPT en la sección de <strong>Skills</strong>. "
-          "Si tu cuenta aún no tiene Skills, pega estas instrucciones en un GPT personalizado:", [bloque(chatgpt_txt, "instrucciones para ChatGPT")], "")]
+pasos = [("Instalar en Claude Code", "Copia este prompt y pégalo en Claude Code: él instala todo lo que falte y te explica qué hace.",
+          [bloque(PROMPT_CLAUDE, "prompt para instalar en Claude Code")], ""),
+         ("Instalar en ChatGPT", "Copia este prompt y pégalo en un chat nuevo de ChatGPT.", [bloque(PROMPT_CHATGPT, "prompt para usar en ChatGPT")],
+          f"¿Prefieres Skills? Descarga <code>{E(ZIP)}</code> del repositorio y súbelo en ChatGPT → Skills.")]
 for e in c["ejemplos"]:
     pasos.append(("Ejemplo: " + e["titulo"], "", [bloque(e["prompt"], e["titulo"])], ""))
 if c.get("chatgpt_despues"):
