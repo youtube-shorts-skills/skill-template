@@ -23,6 +23,7 @@ chatgpt_txt = (raiz / c.get("chatgpt_instrucciones", "chatgpt/SKILL.md")).read_t
 if chatgpt_txt.startswith("---"):   # drop the SKILL.md front matter when pasting into a custom GPT
     chatgpt_txt = chatgpt_txt.split("---", 2)[2].strip()
 E = html.escape
+SEMANAL = ("Cada semana subimos skills nuevos y más nichos virales: sigue la organización en GitHub y a @youtubeforpro en X.")
 
 # ---------------------------------------------------------------- README.md
 def md_tabla(filas, cab):
@@ -33,6 +34,7 @@ r.append(f'<a href="{LANDING}"><img src="portada.jpg" alt="{E(c["titulo_seo"])}"
 r.append(f'# {c["titulo_seo"]}\n')
 r.append(f'**{c["descripcion_seo"]}**\n')
 r.append(f'🌐 **Página del skill:** [{LANDING}]({LANDING}) · 🔎 **Encuentra tu nicho:** [nichos-virales.ingenieria.dev]({NICHOS})\n')
+r.append(f'> 🗓️ **{SEMANAL}** [github.com/{ORG}](https://github.com/{ORG}) · [x.com/youtubeforpro](https://x.com/youtubeforpro)\n')
 r.append("## ¿Qué es? (en 30 segundos)\n")
 r.append("\n".join(f"- {x}" for x in c["que_es"]) + "\n")
 if c.get("demo"):
@@ -69,6 +71,7 @@ for f in c["faq"]:
     r.append(f'<details><summary><strong>{E(f["q"])}</strong></summary>\n\n{f["a"]}\n\n</details>\n')
 r.append("## Qué hay dentro\n")
 r.append(md_tabla([[f'`{a["ruta"]}`', a["para"]] for a in c["archivos"]], ["Archivo", "Para qué"]) + "\n")
+r.append(f'### 🗓️ Cada semana, skills nuevos\n\n{SEMANAL} Más skills: [github.com/{ORG}](https://github.com/{ORG}).\n')
 r.append(f'<a href="{NICHOS}"><img src="banner.png" alt="Encuentra tu próximo nicho viral — nichos-virales.ingenieria.dev" width="100%"></a>\n')
 r.append("---\n")
 r.append(f'**Palabras clave:** {", ".join(c["keywords"])}\n')
@@ -234,6 +237,7 @@ summary::after {{ content:"+"; position:absolute; right:4px; top:16px; font-size
 details[open] summary::after {{ content:"–"; }}
 details p {{ color:var(--tx2); margin:0 0 20px; max-width:68ch; }}
 /* final cta */
+.semana-in {{ display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; }}
 .final {{ text-align:center; background:var(--s1); border:1px solid var(--line); border-radius:var(--r3); padding:64px 24px; position:relative; overflow:hidden; }}
 .final::before {{ content:""; position:absolute; inset:0 0 auto; height:3px; background:var(--grad); }}
 .final .logo-xl {{ width:72px; height:72px; margin:0 auto 20px; display:block; }}
@@ -268,7 +272,7 @@ footer a {{ color:var(--tx2); }}
 <main>
 <section class="hero" style="border-top:0"><div class="wrap">
   <div>
-    <span class="eyebrow"><i aria-hidden="true"></i>Skill gratis · Claude Code y ChatGPT</span>
+    <span class="eyebrow"><i aria-hidden="true"></i>Skill gratis · Claude Code y ChatGPT · skills nuevos cada semana</span>
     <h1>{E(c["titular"])}</h1>
     <p class="lead">{E(c["descripcion_seo"])}</p>
     <div class="botones"><a class="btn btn-pri" href="#instalar">Instalar gratis</a><a class="btn btn-sec" href="#ejemplos">Ver ejemplos</a></div>
@@ -296,6 +300,7 @@ footer a {{ color:var(--tx2); }}
   <p class="fuente">Datos de <a href="{NICHOS}">nichos-virales.ingenieria.dev</a>, el directorio gratuito de 1000 canales de Shorts.</p></div></section>
 <section id="nichos"><div class="wrap"><p class="kicker">Ideas</p><h2>Nichos donde funciona</h2><ul class="nichos">{nichos_html}</ul></div></section>
 <section id="faq"><div class="wrap faq"><p class="kicker">FAQ</p><h2>Preguntas frecuentes</h2>{faq_html}</div></section>
+<section class="semana" aria-labelledby="semana-t"><div class="wrap semana-in"><div><p class="kicker">Cada semana</p><h2 id="semana-t">Skills nuevos y más nichos, cada semana</h2><p class="sm">{E(SEMANAL)}</p></div><div class="botones"><a class="btn btn-sec" href="https://github.com/{ORG}">Seguir en GitHub</a><a class="btn btn-sec" href="https://x.com/youtubeforpro">Seguir en X</a></div></div></section>
 <section><div class="wrap"><div class="final">
   <span class="logo-xl" aria-hidden="true">{logo_svg}</span>
   <h2>Inicia con tu primer nicho</h2><p>Directorio gratuito de 1000 canales de Shorts con su nicho, vistas y formato. Encuentra qué está explotando antes de animar.</p>
@@ -347,7 +352,7 @@ footer {{ margin-top:24px; text-align:center; color:var(--tx2); font-size:.85rem
 <header><h1>{E(c["titular"])}</h1><p>Guía rápida de <strong>{E(n)}</strong>. Página completa: <a href="{LANDING}">{LANDING}</a></p></header>
 <ol>{lis}</ol>
 <section class="cta" aria-labelledby="cta-t"><h2 id="cta-t">Inicia con tu primer nicho</h2>
-<p>Directorio gratuito de 1000 canales de Shorts con su nicho, vistas y formato.</p><a href="{NICHOS}">Visita nichos-virales.ingenieria.dev →</a></section>
+<p>Directorio gratuito de 1000 canales de Shorts con su nicho, vistas y formato.</p><a href="{NICHOS}">Visita nichos-virales.ingenieria.dev →</a><p style="margin-top:14px">{E(SEMANAL)}</p></section>
 <footer>Gracias por descargar el skill · Hecho por Ingenieria.dev · Licencia MIT</footer>
 </main>{COPY_JS}</body></html>
 """
