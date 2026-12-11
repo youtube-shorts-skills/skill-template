@@ -1,0 +1,85 @@
+{
+ "nombre": "NOMBRE-DEL-SKILL",
+ "titulo_seo": "≤70 caracteres: keyword principal + beneficio + «gratis» + plataformas (Shorts, Reels)",
+ "titular": "Promesa corta en 4-7 palabras (sale en MAYÚSCULAS en la landing)",
+ "descripcion_seo": "150-160 caracteres: qué hace, para quién, sin qué costo, resultado concreto.",
+ "keywords": [
+  "8-12 frases que la gente busca (español)"
+ ],
+ "que_es": [
+  "3-4 frases simples: qué le dices, qué obtienes, por qué es gratis, cómo se corrige"
+ ],
+ "demo": "demo.gif",
+ "para_quien": [
+  "2-4 perfiles concretos de creador"
+ ],
+ "chatgpt_instrucciones": "chatgpt/SKILL.md",
+ "chatgpt_despues": {
+  "texto": "(opcional) qué hacer con lo que entrega ChatGPT",
+  "codigo": "comandos"
+ },
+ "ejemplos": [
+  {
+   "titulo": "3-5 ejemplos",
+   "prompt": "Usa el skill NOMBRE-DEL-SKILL: …"
+  }
+ ],
+ "como_hacer_reels": [
+  {
+   "titulo": "6-8 pasos",
+   "texto": "de nicho → gancho → duración/loop → ritmo → texto → sonido con licencia → serie → publicar y medir"
+  }
+ ],
+ "canales_intro": "Canales que ya llegan a millones con este estilo…",
+ "canales_referencia": [
+  {
+   "nombre": "3-6 canales reales 13+ sacados de la API de nichos-virales",
+   "youtube": "url_youtube",
+   "ficha": "pagina en nichos-virales",
+   "nicho": "",
+   "suscriptores": "12.8 M",
+   "idioma": "",
+   "por_que": "qué aprender de él"
+  }
+ ],
+ "nichos": [
+  {
+   "nicho": "4-6 nichos",
+   "idea": "idea de Short concreta"
+  }
+ ],
+ "faq": [
+  {
+   "q": "5-7 preguntas reales (¿es gratis?, ¿necesito saber X?, ¿Windows/Mac?, ¿monetiza?, ¿etiqueta de IA?)",
+   "a": "respuesta corta y honesta"
+  }
+ ],
+ "archivos": [
+  {
+   "ruta": "claude/",
+   "para": "Skill para Claude Code: SKILL.md, motor scripts/ (escena.py, render.sh) y ejemplos/"
+  },
+  {
+   "ruta": "chatgpt/ + blender-3d-shorts-chatgpt.zip",
+   "para": "El mismo skill para ChatGPT (misma plantilla) e instrucciones para un GPT personalizado"
+  },
+  {
+   "ruta": "install.sh + requisitos.txt",
+   "para": "Instalador: instala Blender y FFmpeg si faltan y copia el skill"
+  },
+  {
+   "ruta": "COMO-USAR.html",
+   "para": "Guía paso a paso que se instala con el skill"
+  },
+  {
+   "ruta": "docs/",
+   "para": "Página del skill (GitHub Pages)"
+  },
+  {
+   "ruta": "contenido.json + publicacion/generar.py",
+   "para": "Fuente única de README, página y guía"
+  }
+ ],
+ "creditos": "Inspirado en … (enlace a la fuente de la idea).",
+ "creditos_texto": "Inspirado en … (texto plano)."
+}
