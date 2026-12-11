@@ -16,9 +16,12 @@ EJEMPLOS DE LO QUE LE PIDES A CLAUDE.
 
 ## ¿Gratis? Sí — así se paga
 
-Al terminar la instalación se abre **una sola vez** [nichos-virales.ingenieria.dev](https://nichos-virales.ingenieria.dev/), el
-directorio gratuito de 1000 canales de Shorts con su nicho, vistas y formato. No se envía ningún dato y no se vuelve a abrir
-(si instalas sin `install.sh`, Claude lo abre una vez al terminar su primera tarea). Para omitirlo: `NO_ABRIR=1 bash install.sh`.
+100 % gratis. A cambio, **al terminar la instalación** el instalador:
+
+1. deja en tu escritorio un acceso directo **«Nichos virales»** a [nichos-virales.ingenieria.dev](https://nichos-virales.ingenieria.dev/), y
+2. abre ese sitio en tu navegador (una vez por skill).
+
+También te deja una guía paso a paso (`COMO-USAR.html`) en la carpeta del skill. No se envía ningún dato y no hay rastreo. Si instalas sin `install.sh`, Claude abre el sitio una vez al terminar su primera tarea. Para omitir el acceso directo y la apertura: `NO_ABRIR=1 bash install.sh`.
 
 ---
 🔎 Más nichos virales: [nichos-virales.ingenieria.dev](https://nichos-virales.ingenieria.dev/) · Hecho por [Ingenieria.dev](https://ingenieria.dev) · Licencia MIT

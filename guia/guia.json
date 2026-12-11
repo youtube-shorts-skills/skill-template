@@ -1,0 +1,41 @@
+{
+ "nombre": "NOMBRE-DEL-SKILL",
+ "titulo": "TÍTULO CORTO DE LO QUE LOGRA",
+ "subtitulo": "Guía rápida de <strong>NOMBRE-DEL-SKILL</strong>: QUÉ HACE en una frase.",
+ "pasos": [
+  {
+   "titulo": "Instala el skill (Claude Code)",
+   "bloques": [
+    {
+     "codigo": "git clone https://github.com/youtube-shorts-skills/NOMBRE-DEL-SKILL.git && bash NOMBRE-DEL-SKILL/install.sh",
+     "etiqueta": "comando de instalación"
+    }
+   ],
+   "nota": "Luego abre una sesión nueva de Claude Code (o escribe <code>/reload-plugins</code>)."
+  },
+  {
+   "titulo": "Pídeselo a Claude",
+   "texto": "Pega esto en Claude Code y cambia la idea por la tuya:",
+   "bloques": [
+    {
+     "codigo": "Usa el skill NOMBRE-DEL-SKILL: EJEMPLO DE PEDIDO",
+     "etiqueta": "ejemplo de pedido para Claude"
+    }
+   ]
+  },
+  {
+   "titulo": "¿Usas ChatGPT? Copia estas instrucciones",
+   "texto": "Pégalas en un GPT personalizado (Configurar → Instrucciones) o al inicio de un chat.",
+   "bloques": [
+    {
+     "codigo": "INSTRUCCIONES PARA CHATGPT (las de chatgpt/INSTRUCCIONES.md)",
+     "etiqueta": "instrucciones para ChatGPT"
+    }
+   ]
+  },
+  {
+   "titulo": "Resultado",
+   "texto": "QUÉ OBTIENES Y CÓMO USARLO."
+  }
+ ]
+}
