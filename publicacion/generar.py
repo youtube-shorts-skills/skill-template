@@ -199,7 +199,7 @@ landing = f"""<!doctype html>
   <div class="telefono"><div class="pantalla">{hero_media}</div>{chips}</div>
 </div></section>
 <section id="que-es"><div class="wrap">
-  <p class="kicker">Qué es</p><h2>Animación 3D por código, explicada en 30 segundos</h2>
+  <p class="kicker">Qué es</p><h2>{E(c.get("titulo_que_es", "Qué es y cómo funciona, en 30 segundos"))}</h2>
   <div class="grid2"><div class="card"><h3>Qué hace</h3><ul class="lista">{que_html}</ul></div><div class="card"><h3>Para quién es</h3><ul class="lista">{quien_html}</ul></div></div>
 </div></section>
 <section id="instalar"><div class="wrap">

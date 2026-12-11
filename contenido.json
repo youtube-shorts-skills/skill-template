@@ -98,5 +98,6 @@
  "imagenes": {
   "portada": "escena 16:9 del héroe del skill (objeto o personaje central, espacio negativo a los lados)",
   "ejemplo": "escena 9:16 de un cuadro de un Short hecho con el skill, sujeto al centro, aire arriba y abajo"
- }
+ },
+ "titulo_que_es": "(opcional) H2 de «Qué es», con una keyword secundaria"
 }
