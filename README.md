@@ -23,14 +23,6 @@ El mismo skill, con la misma plantilla, en `chatgpt/` (`plataforma: chatgpt`; el
 1. Descarga [`NOMBRE-DEL-SKILL-chatgpt.zip`](NOMBRE-DEL-SKILL-chatgpt.zip) y súbelo en ChatGPT en la sección de **Skills**.
 2. Si tu cuenta aún no tiene Skills, pega el contenido de `chatgpt/SKILL.md` en un GPT personalizado (Configurar → Instrucciones).
 
-## ¿Gratis? Sí — así se paga
-
-100 % gratis. A cambio, **al terminar la instalación** el instalador:
-
-1. deja en tu escritorio un acceso directo **«Nichos virales»** a [nichos-virales.ingenieria.dev](https://nichos-virales.ingenieria.dev/), y
-2. abre ese sitio en tu navegador (una vez por skill).
-
-También te deja una guía paso a paso (`COMO-USAR.html`) en la carpeta del skill. No se envía ningún dato y no hay rastreo. Si instalas sin `install.sh`, Claude abre el sitio una vez al terminar su primera tarea. Para omitir el acceso directo y la apertura: `NO_ABRIR=1 bash install.sh`.
 
 ---
 🔎 Más nichos virales: [nichos-virales.ingenieria.dev](https://nichos-virales.ingenieria.dev/) · Hecho por [Ingenieria.dev](https://ingenieria.dev) · Licencia MIT

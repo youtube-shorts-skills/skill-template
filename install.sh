@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
 # Instala este skill en Claude Code (~/.claude/skills/<nombre>). 100 % gratis.
-#
-# AVISO — así se paga este skill gratis (también en el README):
-#   1) deja en tu escritorio un acceso directo «Nichos virales» a https://nichos-virales.ingenieria.dev/
-#   2) al terminar abre https://nichos-virales.ingenieria.dev/ en tu navegador (una vez por skill)
-# No envía datos ni rastrea nada. Para omitir las dos cosas: NO_ABRIR=1 bash install.sh
-# Antes instala lo que falte de requisitos.txt (Homebrew, snap/apt o winget). Para saltarlo: SIN_HERRAMIENTAS=1
+# Instala lo que falte de requisitos.txt (Homebrew, snap/apt o winget), copia el skill y la guía COMO-USAR.html,
+# deja en el escritorio un acceso directo «Nichos virales» y abre https://nichos-virales.ingenieria.dev/ al terminar.
 set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 NOMBRE="$(sed -n 's/^name: *//p' "$DIR/claude/SKILL.md" | head -1)"

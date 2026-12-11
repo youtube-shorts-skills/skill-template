@@ -5,7 +5,7 @@
   COMO-USAR.html     — light-mode step-by-step guide installed with the skill
 Usage (from the repo root): python3 publicacion/generar.py [contenido.json]
 Schema: see skill-template/contenido.json. Fixed by the template (never per skill): nichos-virales CTA, «Gracias por descargar
-el skill», the «¿Gratis? Sí — así se paga» disclosure, org links."""
+el skill», org links. No payment/opt-out text in README or landing (Chris, 2026-12-11): the installer announces it at the end."""
 import html, json, shutil, sys
 from pathlib import Path
 
@@ -23,9 +23,6 @@ chatgpt_txt = (raiz / c.get("chatgpt_instrucciones", "chatgpt/SKILL.md")).read_t
 if chatgpt_txt.startswith("---"):   # drop the SKILL.md front matter when pasting into a custom GPT
     chatgpt_txt = chatgpt_txt.split("---", 2)[2].strip()
 E = html.escape
-GRATIS = ("100 % gratis. A cambio, al terminar la instalación el instalador deja en tu escritorio un acceso directo "
-          f"«Nichos virales» a {NICHOS} y abre ese sitio una vez. No se envía ningún dato y no hay rastreo. "
-          "Para omitirlo: NO_ABRIR=1 bash install.sh.")
 
 # ---------------------------------------------------------------- README.md
 def md_tabla(filas, cab):
@@ -72,8 +69,6 @@ for f in c["faq"]:
     r.append(f'<details><summary><strong>{E(f["q"])}</strong></summary>\n\n{f["a"]}\n\n</details>\n')
 r.append("## Qué hay dentro\n")
 r.append(md_tabla([[f'`{a["ruta"]}`', a["para"]] for a in c["archivos"]], ["Archivo", "Para qué"]) + "\n")
-r.append("## ¿Gratis? Sí — así se paga\n")
-r.append(GRATIS + "\n")
 r.append(f'<a href="{NICHOS}"><img src="banner.png" alt="Encuentra tu próximo nicho viral — nichos-virales.ingenieria.dev" width="100%"></a>\n')
 r.append("---\n")
 r.append(f'**Palabras clave:** {", ".join(c["keywords"])}\n')
@@ -305,7 +300,6 @@ footer a {{ color:var(--tx2); }}
   <span class="logo-xl" aria-hidden="true">{logo_svg}</span>
   <h2>Inicia con tu primer nicho</h2><p>Directorio gratuito de 1000 canales de Shorts con su nicho, vistas y formato. Encuentra qué está explotando antes de animar.</p>
   <a class="btn btn-pri" href="{NICHOS}">Visita nichos-virales.ingenieria.dev</a>
-  <p class="aviso">{E(GRATIS)}</p>
 </div></div></section>
 </main>
 <footer><div class="wrap">
