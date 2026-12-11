@@ -4,7 +4,8 @@
  "subtitulo": "Guía rápida de <strong>NOMBRE-DEL-SKILL</strong>: QUÉ HACE en una frase.",
  "pasos": [
   {
-   "titulo": "Instala el skill (Claude Code)",
+   "titulo": "Instala el skill",
+   "texto": "Un solo comando. Si te falta alguna herramienta, el instalador la detecta y la instala por ti.",
    "bloques": [
     {
      "codigo": "git clone https://github.com/youtube-shorts-skills/NOMBRE-DEL-SKILL.git && bash NOMBRE-DEL-SKILL/install.sh",
@@ -14,28 +15,33 @@
    "nota": "Luego abre una sesión nueva de Claude Code (o escribe <code>/reload-plugins</code>)."
   },
   {
-   "titulo": "Pídeselo a Claude",
+   "titulo": "Ejemplo: PRIMER USO",
    "texto": "Pega esto en Claude Code y cambia la idea por la tuya:",
    "bloques": [
     {
-     "codigo": "Usa el skill NOMBRE-DEL-SKILL: EJEMPLO DE PEDIDO",
-     "etiqueta": "ejemplo de pedido para Claude"
+     "codigo": "Usa el skill NOMBRE-DEL-SKILL: EJEMPLO 1",
+     "etiqueta": "ejemplo 1"
     }
    ]
   },
   {
-   "titulo": "¿Usas ChatGPT? Copia estas instrucciones",
-   "texto": "Pégalas en un GPT personalizado (Configurar → Instrucciones) o al inicio de un chat.",
+   "titulo": "Ejemplo: OTRO USO",
+   "bloques": [
+    {
+     "codigo": "Usa el skill NOMBRE-DEL-SKILL: EJEMPLO 2",
+     "etiqueta": "ejemplo 2"
+    }
+   ]
+  },
+  {
+   "titulo": "Ejemplo con ChatGPT",
+   "texto": "Pega estas instrucciones en un GPT personalizado (Configurar → Instrucciones) o al inicio de un chat.",
    "bloques": [
     {
      "codigo": "INSTRUCCIONES PARA CHATGPT (las de chatgpt/INSTRUCCIONES.md)",
      "etiqueta": "instrucciones para ChatGPT"
     }
    ]
-  },
-  {
-   "titulo": "Resultado",
-   "texto": "QUÉ OBTIENES Y CÓMO USARLO."
   }
  ]
 }

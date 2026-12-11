@@ -1,0 +1,2 @@
+# comando|brew|apt|snap|winget   (cask:x = brew --cask x; «-» = no hay por esa vía)
+# ejemplo: ffmpeg|ffmpeg|ffmpeg|-|Gyan.FFmpeg
